@@ -4,7 +4,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Shield, Zap, Heart, Users, Code, Globe } from "lucide-react";
 import { motion } from "framer-motion";
 import assets from "@/assets";
-import assert from "assert";
 import Image from "next/image";
 
 export default function AboutPage() {
@@ -19,7 +18,7 @@ export default function AboutPage() {
       icon: Shield,
       title: "Privacy",
       description:
-        "Your data belongs to you. We don't track, collect, or sell your information. Ever.",
+        "Your data belongs to you. We don&apos;t track, collect, or sell your information. Ever.",
     },
     {
       icon: Zap,

@@ -1,20 +1,25 @@
-"use client"
+"use client";
 
-import { Card, CardContent } from "@/components/ui/card"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { BookOpen, Download, Code, HelpCircle } from "lucide-react"
-import { motion } from "framer-motion"
-import { useState } from "react"
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { BookOpen, Download, Code, HelpCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 export default function DocsPage() {
-  const [activeSection, setActiveSection] = useState("installation")
+  const [activeSection, setActiveSection] = useState("installation");
 
   const sidebarItems = [
     { id: "installation", label: "Installation", icon: Download },
     { id: "user-guide", label: "User Guide", icon: BookOpen },
     { id: "faq", label: "FAQ", icon: HelpCircle },
     { id: "developer", label: "Developer Guide", icon: Code },
-  ]
+  ];
 
   const faqs = [
     {
@@ -30,7 +35,7 @@ export default function DocsPage() {
     {
       question: "How do I update LinuxOS?",
       answer:
-        "Updates are simple. Open the terminal and run 'sudo apt update && sudo apt upgrade' or use the graphical Software Updater from the system menu.",
+        "Updates are simple. Open the terminal and run &apos;sudo apt update && sudo apt upgrade&apos; or use the graphical Software Updater from the system menu.",
     },
     {
       question: "Is LinuxOS suitable for beginners?",
@@ -42,7 +47,7 @@ export default function DocsPage() {
       answer:
         "LinuxOS uses a customized version of GNOME by default, but you can easily install other desktop environments like KDE, XFCE, or Cinnamon.",
     },
-  ]
+  ];
 
   const renderContent = () => {
     switch (activeSection) {
@@ -50,26 +55,36 @@ export default function DocsPage() {
         return (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-bold text-foreground">Installation Guide</h2>
+              <h2 className="text-2xl font-bold text-foreground">
+                Installation Guide
+              </h2>
               <p className="mt-2 text-muted-foreground leading-relaxed">
                 Follow these steps to install LinuxOS on your system.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Prerequisites</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Prerequisites
+              </h3>
               <ul className="list-disc space-y-2 pl-6 text-muted-foreground leading-relaxed">
                 <li>A USB drive with at least 4GB capacity</li>
                 <li>Downloaded LinuxOS ISO file</li>
-                <li>USB creation tool (Rufus for Windows, Etcher for all platforms)</li>
+                <li>
+                  USB creation tool (Rufus for Windows, Etcher for all
+                  platforms)
+                </li>
                 <li>Backup of important data</li>
               </ul>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Step 1: Create Bootable USB</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Step 1: Create Bootable USB
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Use a tool like Rufus or Etcher to write the ISO to your USB drive:
+                Use a tool like Rufus or Etcher to write the ISO to your USB
+                drive:
               </p>
               <Card className="bg-muted">
                 <CardContent className="p-4">
@@ -83,48 +98,65 @@ export default function DocsPage() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Step 2: Boot from USB</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Step 2: Boot from USB
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Restart your computer and access the boot menu (usually F12, F2, or DEL key). Select your USB drive from
-                the boot options.
+                Restart your computer and access the boot menu (usually F12, F2,
+                or DEL key). Select your USB drive from the boot options.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Step 3: Run the Installer</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Step 3: Run the Installer
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Once booted, you'll see the LinuxOS live environment. Click the "Install LinuxOS" icon on the desktop
-                and follow the graphical installer:
+                Once booted, you&apos;ll see the LinuxOS live environment. Click
+                the &quot;Install LinuxOS&quot; icon on the desktop and follow
+                the graphical installer:
               </p>
               <ul className="list-disc space-y-2 pl-6 text-muted-foreground leading-relaxed">
                 <li>Select your language and keyboard layout</li>
-                <li>Choose installation type (alongside existing OS or erase disk)</li>
+                <li>
+                  Choose installation type (alongside existing OS or erase disk)
+                </li>
                 <li>Create your user account and password</li>
-                <li>Wait for the installation to complete (usually 10-20 minutes)</li>
+                <li>
+                  Wait for the installation to complete (usually 10-20 minutes)
+                </li>
               </ul>
             </div>
           </div>
-        )
+        );
 
       case "user-guide":
         return (
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-bold text-foreground">User Guide</h2>
-              <p className="mt-2 text-muted-foreground leading-relaxed">Learn how to use LinuxOS effectively.</p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Getting Started</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                After installation, you'll be greeted with the LinuxOS desktop. Here are some essential tips:
+              <p className="mt-2 text-muted-foreground leading-relaxed">
+                Learn how to use LinuxOS effectively.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Package Management</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Getting Started
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                LinuxOS uses APT for package management. Here are common commands:
+                After installation, you&apos;ll be greeted with the LinuxOS desktop.
+                Here are some essential tips:
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-foreground">
+                Package Management
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                LinuxOS uses APT for package management. Here are common
+                commands:
               </p>
               <Card className="bg-muted">
                 <CardContent className="space-y-2 p-4">
@@ -148,20 +180,25 @@ export default function DocsPage() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">System Settings</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                System Settings
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Access system settings from the top-right menu. You can customize appearance, manage users, configure
-                network settings, and more.
+                Access system settings from the top-right menu. You can
+                customize appearance, manage users, configure network settings,
+                and more.
               </p>
             </div>
           </div>
-        )
+        );
 
       case "faq":
         return (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
+              <h2 className="text-2xl font-bold text-foreground">
+                Frequently Asked Questions
+              </h2>
               <p className="mt-2 text-muted-foreground leading-relaxed">
                 Find answers to common questions about LinuxOS.
               </p>
@@ -170,28 +207,37 @@ export default function DocsPage() {
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>
-                  <AccordionTrigger className="text-left text-foreground">{faq.question}</AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground leading-relaxed">{faq.answer}</AccordionContent>
+                  <AccordionTrigger className="text-left text-foreground">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground leading-relaxed">
+                    {faq.answer}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
           </div>
-        )
+        );
 
       case "developer":
         return (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-bold text-foreground">Developer Guide</h2>
+              <h2 className="text-2xl font-bold text-foreground">
+                Developer Guide
+              </h2>
               <p className="mt-2 text-muted-foreground leading-relaxed">
                 Resources for developers building on LinuxOS.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Development Tools</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Development Tools
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                LinuxOS comes with essential development tools. Install additional tools as needed:
+                LinuxOS comes with essential development tools. Install
+                additional tools as needed:
               </p>
               <Card className="bg-muted">
                 <CardContent className="space-y-2 p-4">
@@ -215,27 +261,32 @@ export default function DocsPage() {
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Contributing</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Contributing
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                We welcome contributions! Check out our GitHub repository to get started. You can contribute code,
-                documentation, translations, or report bugs.
+                We welcome contributions! Check out our GitHub repository to get
+                started. You can contribute code, documentation, translations,
+                or report bugs.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h3 className="text-xl font-semibold text-foreground">Building from Source</h3>
+              <h3 className="text-xl font-semibold text-foreground">
+                Building from Source
+              </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Advanced users can build LinuxOS from source. Visit our GitHub repository for detailed instructions and
-                build scripts.
+                Advanced users can build LinuxOS from source. Visit our GitHub
+                repository for detailed instructions and build scripts.
               </p>
             </div>
           </div>
-        )
+        );
 
       default:
-        return null
+        return null;
     }
-  }
+  };
 
   return (
     <div className="flex flex-col">
@@ -248,8 +299,12 @@ export default function DocsPage() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <h1 className="text-balance text-4xl font-bold text-foreground md:text-5xl">Documentation</h1>
-            <p className="mt-4 text-pretty text-lg text-muted-foreground">Everything you need to know about LinuxOS</p>
+            <h1 className="text-balance text-4xl font-bold text-foreground md:text-5xl">
+              Documentation
+            </h1>
+            <p className="mt-4 text-pretty text-lg text-muted-foreground">
+              Everything you need to know about LinuxOS
+            </p>
           </motion.div>
         </div>
       </section>
@@ -265,7 +320,9 @@ export default function DocsPage() {
               transition={{ duration: 0.6 }}
               className="space-y-2"
             >
-              <h3 className="mb-4 text-sm font-semibold text-muted-foreground">Navigation</h3>
+              <h3 className="mb-4 text-sm font-semibold text-muted-foreground">
+                Navigation
+              </h3>
               {sidebarItems.map((item) => (
                 <button
                   key={item.id}
@@ -298,5 +355,5 @@ export default function DocsPage() {
         </div>
       </section>
     </div>
-  )
+  );
 }
